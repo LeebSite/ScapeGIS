@@ -50,3 +50,5 @@ pnpm-debug.log*
 
 # Typescript
 *.tsbuildinfo
+*.dump
+backend/*.sql
