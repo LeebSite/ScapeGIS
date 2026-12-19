@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
                         </div>
                         <h2 className="mt-6 text-2xl font-bold">Check your email</h2>
                         <p className="mt-2 text-muted-foreground">
-                            We've sent a magic link to <strong>{email}</strong>.
+                            We&apos;ve sent a magic link to <strong>{email}</strong>.
                             Click the link to sign in instantly.
                         </p>
                         <p className="mt-4 text-sm text-muted-foreground">
@@ -81,7 +81,7 @@ export default function AdminLoginPage() {
                             autoFocus
                         />
                         <p className="mt-1 text-xs text-muted-foreground">
-                            Admin access only. We'll send you a magic link.
+                            Admin access only. We&apos;ll send you a magic link.
                         </p>
                     </div>
 
