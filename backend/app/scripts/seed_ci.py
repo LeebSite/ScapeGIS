@@ -36,7 +36,7 @@ def main() -> None:
                     geom = "POLYGON((101.3 0.4, 101.6 0.4, 101.6 0.65, 101.3 0.65, 101.3 0.4))"
                 else:
                     geom = "POINT(101.457 0.517)"
-                db.add(GISFeature(layer_id=layer.id, geom=f"SRID=4326;{geom}", properties={"name": entry["display_name"], "kecamatan": "PEKANBARU"}))
+                db.add(GISFeature(layer_id=layer.id, geom=f"SRID=4326;{geom}", properties={"name": entry["display_name"], "kecamatan": "PEKANBARU", "WADMKK": "KOTA PEKANBARU"}))
         db.commit()
         print(semantic_service.seed_pekanbaru_semantics(db))
     finally:
