@@ -41,6 +41,8 @@ jobs:
           pip install pytest httpx
       - name: Migrasi database
         run: alembic upgrade head
+      - name: Seed data semantik
+        run: python -c "from app.db.session import SessionLocal; from app.services.semantic import semantic_service; db=SessionLocal(); print(semantic_service.seed_pekanbaru_semantics(db)); db.close()"
       - name: Test
         run: python -m pytest tests -q
   frontend:
