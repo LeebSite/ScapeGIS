@@ -32,6 +32,7 @@ export interface UpdateWorkspaceRequest {
 
 export interface InviteMemberRequest {
     email: string;
+    role?: "admin" | "member";
 }
 
 export interface InviteMemberResponse {
