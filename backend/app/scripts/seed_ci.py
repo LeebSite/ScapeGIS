@@ -3,6 +3,7 @@ from app.db.session import SessionLocal
 from app.db.models.user import User, UserRole
 from app.db.models.gis_dataset import GISDataset
 from app.db.models.gis_layer import GISLayer
+from app.db.models.gis_feature import GISFeature
 from app.services.semantic.catalog_presets import PEKANBARU_CATALOG
 from app.services.semantic import semantic_service
 
@@ -24,9 +25,18 @@ def main() -> None:
             db.refresh(dataset)
         for entry in PEKANBARU_CATALOG:
             pattern = entry["name_pattern"]
-            exists = db.query(GISLayer).filter(GISLayer.name == pattern).first()
-            if exists is None:
-                db.add(GISLayer(dataset_id=dataset.id, name=pattern))
+            layer = db.query(GISLayer).filter(GISLayer.name == pattern).first()
+            if layer is None:
+                layer = GISLayer(dataset_id=dataset.id, name=pattern)
+                db.add(layer)
+                db.commit()
+                db.refresh(layer)
+            if db.query(GISFeature).filter(GISFeature.layer_id == layer.id).first() is None:
+                if entry["subcategory"] == "administrative_boundary":
+                    geom = "POLYGON((101.3 0.4, 101.6 0.4, 101.6 0.65, 101.3 0.65, 101.3 0.4))"
+                else:
+                    geom = "POINT(101.447 0.507)"
+                db.add(GISFeature(layer_id=layer.id, geom=f"SRID=4326;{geom}", properties={"name": entry["display_name"]}))
         db.commit()
         print(semantic_service.seed_pekanbaru_semantics(db))
     finally:
