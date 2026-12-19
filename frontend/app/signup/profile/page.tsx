@@ -134,7 +134,7 @@ export default function SignupProfilePage() {
                     )}
 
                     <div className="text-xs text-muted-foreground">
-                        Dengan mengklik "Lanjutkan", Anda menyetujui{' '}
+                        Dengan mengklik &quot;Lanjutkan&quot;, Anda menyetujui{' '}
                         <a href="/terms" className="text-primary hover:underline">Syarat & Ketentuan</a>
                         {' '}dan telah membaca{' '}
                         <a href="/privacy" className="text-primary hover:underline">Kebijakan Privasi</a> kami.
