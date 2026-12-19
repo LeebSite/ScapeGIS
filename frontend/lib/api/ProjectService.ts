@@ -40,7 +40,7 @@ export interface ProjectListResponse {
 
 export const projectAPI = {
     /** GET /projects?workspace_id=... */
-    getProjects: (workspaceId: string) =>
+    getProjects: (workspaceId?: string) =>
         http.get<ProjectListResponse>("/projects", { params: { workspace_id: workspaceId } }),
 
     /** POST /projects */
