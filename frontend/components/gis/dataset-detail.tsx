@@ -94,7 +94,7 @@ export function DatasetDetail({ datasetId, children }: DatasetDetailProps) {
                     <AlertCircle className="h-16 w-16 text-destructive mb-4" />
                     <h3 className="text-lg font-semibold mb-2">Dataset not found</h3>
                     <p className="text-muted-foreground mb-4">
-                        The dataset you're looking for doesn't exist or you don't have access to it.
+                        The dataset you&apos;re looking for doesn&apos;t exist or you don&apos;t have access to it.
                     </p>
                     <Button onClick={() => router.push('/dashboard/admin/gis-datasets')}>
                         <ArrowLeft className="mr-2 h-4 w-4" />
@@ -141,7 +141,7 @@ export function DatasetDetail({ datasetId, children }: DatasetDetailProps) {
                             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                             <AlertDialogDescription>
                                 This action cannot be undone. This will permanently delete the dataset
-                                "{dataset.name}" and all associated layers.
+                                &quot;{dataset.name}&quot; and all associated layers.
                             </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
