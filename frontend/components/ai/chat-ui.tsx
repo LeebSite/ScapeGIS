@@ -17,7 +17,7 @@ interface Message {
   time?: string;
 }
 
-function hasActiveSubscription(sub?: Subscription | null) {
+function hasActiveSubscription(sub?: { status?: string } | null) {
   return !!sub && sub.status === "active";
 }
 
