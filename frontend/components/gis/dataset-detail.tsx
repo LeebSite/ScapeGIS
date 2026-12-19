@@ -200,7 +200,7 @@ export function DatasetDetail({ datasetId, children }: DatasetDetailProps) {
                                 <Layers className="h-4 w-4" />
                                 <span>Layers</span>
                             </div>
-                            <p className="font-medium">{dataset.layers.length}</p>
+                            <p className="font-medium">{(dataset.layers ?? []).length}</p>
                         </div>
 
                         {/* File Size */}
@@ -269,13 +269,13 @@ export function DatasetDetail({ datasetId, children }: DatasetDetailProps) {
                     )}
 
                     {/* Layers Info */}
-                    {dataset.layers.length > 0 && (
+                    {(dataset.layers ?? []).length > 0 && (
                         <>
                             <Separator />
                             <div>
-                                <h4 className="font-medium mb-3">Layers ({dataset.layers.length})</h4>
+                                <h4 className="font-medium mb-3">Layers ({(dataset.layers ?? []).length})</h4>
                                 <div className="space-y-2">
-                                    {dataset.layers.map((layer) => (
+                                    {(dataset.layers ?? []).map((layer) => (
                                         <div
                                             key={layer.id}
                                             className="flex items-center justify-between p-3 bg-muted/50 rounded-lg"
