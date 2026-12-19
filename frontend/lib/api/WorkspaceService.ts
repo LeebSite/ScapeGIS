@@ -81,6 +81,9 @@ export const workspaceAPI = {
     getMembers: (workspaceId: string) =>
         http.get<WorkspaceMember[]>(`/workspaces/${workspaceId}/members`),
 
+    removeMember: (workspaceId: string, memberId: string) =>
+        http.delete<{ message: string }>(`/workspaces/${workspaceId}/members/${memberId}`),
+
     getUsage: (workspaceId: string) =>
         http.get<WorkspaceUsageResponse>(`/workspaces/${workspaceId}/usage`),
 
