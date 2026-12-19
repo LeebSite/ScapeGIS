@@ -72,7 +72,7 @@ export function UsageIndicator({ workspaceId }: UsageIndicatorProps) {
                     <AlertTriangle className="h-4 w-4" />
                     <AlertTitle>Low Credits</AlertTitle>
                     <AlertDescription>
-                        You're running low on AI prompts. Upgrade for more.
+                        You&apos;re running low on AI prompts. Upgrade for more.
                     </AlertDescription>
                 </Alert>
             )}
