@@ -8,13 +8,13 @@ import {
   FolderKanban,
   Database,
   Building2,
-  MessageSquare,
+  MessageSquare, type LucideIcon,
 } from "lucide-react";
 
 export interface NavItem {
   href: string;
   label: string;
-  icon: (props: any) => JSX.Element;
+    icon: LucideIcon;
 }
 
 export const adminNavItems: NavItem[] = [
