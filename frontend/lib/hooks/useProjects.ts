@@ -194,7 +194,7 @@ export function useAssignLayer() {
 
     const mutation = useMutation({
         mutationFn: async ({ projectId, layerId }: { projectId: string; layerId: string }) => {
-            const response = await projectAPI.assignLayer(projectId, layerId);
+                  const response = await projectAPI.addProjectLayer(projectId, { dataset_id: "", layer_id: layerId });
             return response.data;
         },
         onSuccess: (_data, variables) => {
@@ -229,7 +229,7 @@ export function useRemoveLayer() {
 
     const mutation = useMutation({
         mutationFn: async ({ projectId, layerId }: { projectId: string; layerId: string }) => {
-            const response = await projectAPI.removeLayer(projectId, layerId);
+            const response = await projectAPI.removeProjectLayer(projectId, layerId);
             return response.data;
         },
         onSuccess: (_data, variables) => {
