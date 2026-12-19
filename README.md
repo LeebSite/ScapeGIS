@@ -1,4 +1,5 @@
 # 🗺️ ScapeGIS - SaaS WebGIS Platform (Monorepo)
+[![CI](https://github.com/LeebSite/ScapeGIS/actions/workflows/ci.yml/badge.svg)](https://github.com/LeebSite/ScapeGIS/actions/workflows/ci.yml)
 
 Monorepo resmi untuk **ScapeGIS**, platform SaaS WebGIS modern yang menggabungkan engine pengolahan data spasial berkinerja tinggi (FastAPI + PostGIS) dengan antarmuka peta interaktif multi-role (Next.js 14 + MapLibre GL).
 
