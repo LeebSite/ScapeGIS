@@ -21,6 +21,7 @@ export interface User {
     role: UserRole;
     avatar_url?: string | null;
     birthday?: string; // YYYY-MM-DD format
+    subscription?: { status?: string } | null;
 }
 
 // ===== SIGNUP REQUESTS/RESPONSES =====
