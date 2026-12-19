@@ -73,7 +73,7 @@ export function DatasetDetail({ datasetId, children }: DatasetDetailProps) {
 
     const getTotalFeatures = () => {
         if (!dataset) return 0;
-        return dataset.layers.reduce((sum, layer) => sum + layer.feature_count, 0);
+        return (dataset.layers ?? []).reduce((sum, layer) => sum + layer.feature_count, 0);
     };
 
     if (isLoading) {
