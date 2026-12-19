@@ -72,7 +72,7 @@ export function TeamMembersList({ workspaceId }: TeamMembersListProps) {
                             <TableRow key={member.id}>
                                 <TableCell className="flex items-center gap-2">
                                     <Avatar className="h-8 w-8">
-                                        <AvatarImage src={member.user?.avatar_url} />
+                                        <AvatarImage src={member.user?.avatar_url ?? undefined} />
                                         <AvatarFallback>
                                             {member.user?.name?.charAt(0).toUpperCase() || "?"}
                                         </AvatarFallback>
