@@ -46,6 +46,15 @@ export interface AcceptInvitationResponse {
     workspace_name: string;
 }
 
+export interface WorkspaceUsageResponse {
+    prompts_used_this_month: number;
+    prompts_limit: number;
+    projects_count: number;
+    projects_limit: number;
+    members_count: number;
+    members_limit: number;
+}
+
 export const workspaceAPI = {
     /** GET /workspaces - list all workspaces for current user */
     getWorkspaces: () =>
@@ -70,6 +79,9 @@ export const workspaceAPI = {
     /** GET /workspaces/{id}/members */
     getMembers: (workspaceId: string) =>
         http.get<WorkspaceMember[]>(`/workspaces/${workspaceId}/members`),
+
+    getUsage: (workspaceId: string) =>
+        http.get<WorkspaceUsageResponse>(`/workspaces/${workspaceId}/usage`),
 
     /** POST /workspaces/{id}/invite - invite by email (owner only) */
     inviteMember: (workspaceId: string, data: InviteMemberRequest) =>
